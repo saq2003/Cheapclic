@@ -1,12 +1,6 @@
 <img src="banner.webp" alt="Cheapclic banner" width="100%" />
 
-<p align="center"><img src="logo.webp" alt="Cheapclic logo" width="240" /></p>
-
 # Cheapclic
-
-<p align="center">
-  <img src="doc/assets/banner.jpg" alt="Cheapclic is the app people use to manage AI agents for work." width="720" />
-</p>
 
 <p align="center">
   <a href="#quickstart"><strong>Quickstart</strong></a> &middot;
