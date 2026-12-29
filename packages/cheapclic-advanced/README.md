@@ -28,7 +28,7 @@ models, driving a browser) are injected adapters implemented by the host app.
 
 ## Tests
 ```
-node --test test/advanced.test.ts
+node --test test/advanced.test.ts test/integration.test.ts test/audit-regression.test.ts
 ```
 Covers cost selection, quality floor, team roll-up/delegation, idea ranking,
 business workflow/report, guard policy, and debate judging.

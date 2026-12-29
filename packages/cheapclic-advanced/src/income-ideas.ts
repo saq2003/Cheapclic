@@ -20,8 +20,12 @@ export interface ScoredIdea extends IncomeIdea { score: number; verdict: string 
 export const DEFAULT_WEIGHTS = { demand: 0.35, margin: 0.3, speed: 0.2, lowCompetition: 0.15 } as const;
 export function scoreIdea(idea: IncomeIdea, weights = DEFAULT_WEIGHTS): ScoredIdea {
   for (const k of ["demand", "competition", "marginPotential", "speedToRevenue"] as const) {
-    if (idea[k] < 0 || idea[k] > 1) throw new Error(`${k} must be 0..1`);
+    if (!Number.isFinite(idea[k]) || idea[k] < 0 || idea[k] > 1) throw new Error(`${k} must be 0..1`);
   }
+  if(!Number.isFinite(idea.startupCostUsd)||idea.startupCostUsd<0)throw new Error("startupCostUsd must be finite and >= 0");
+  if(!Array.isArray(idea.evidence))throw new Error("evidence must be an array");
+  const wsum=weights.demand+weights.margin+weights.speed+weights.lowCompetition;
+  if(![weights.demand,weights.margin,weights.speed,weights.lowCompetition].every(w=>Number.isFinite(w)&&w>=0)||wsum<=0)throw new Error("weights must be finite, >=0, and not all zero");
   const score = idea.demand * weights.demand + idea.marginPotential * weights.margin +
     idea.speedToRevenue * weights.speed + (1 - idea.competition) * weights.lowCompetition;
   const verdict = idea.evidence.length === 0 ? "no evidence — research first"

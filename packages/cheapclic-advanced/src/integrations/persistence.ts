@@ -2,7 +2,7 @@
 export interface KvStore{get<T>(k:string):Promise<T|null>;set<T>(k:string,v:T):Promise<void>;delete(k:string):Promise<void>;keys():Promise<string[]>}
 export class MemoryKv implements KvStore{ private m=new Map<string,string>();
   async get<T>(k:string){const v=this.m.get(k);return v?JSON.parse(v) as T:null}
-  async set<T>(k:string,v:T){this.m.set(k,JSON.stringify(v))}
+  async set<T>(k:string,v:T){if(v===undefined)throw new Error('cannot store undefined');this.m.set(k,JSON.stringify(v))}
   async delete(k:string){this.m.delete(k)} async keys(){return [...this.m.keys()]} }
 export class LocalStorageKv implements KvStore{
   prefix:string; ls:Storage|undefined;
@@ -17,7 +17,9 @@ export class LocalStorageKv implements KvStore{
 export class JsonFileKv implements KvStore{
   path:string; io:{read:(p:string)=>Promise<string>;write:(p:string,s:string)=>Promise<void>};
   constructor(path:string,io:{read:(p:string)=>Promise<string>;write:(p:string,s:string)=>Promise<void>} ){this.path=path;this.io=io;}
-  private async load():Promise<Record<string,unknown>>{ try{return JSON.parse(await this.io.read(this.path))}catch{return{}} }
+  private async load():Promise<Record<string,unknown>>{ let raw:string; try{raw=await this.io.read(this.path)}catch{return{}}
+    if(!raw.trim())return{}; const d=JSON.parse(raw); // corrupt JSON throws instead of silently wiping data
+    if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("kv file is not a JSON object"); return d; }
   private async save(d:Record<string,unknown>){ await this.io.write(this.path,JSON.stringify(d,null,2)); }
   async get<T>(k:string){const d=await this.load();return (d[k] as T)??null}
   async set<T>(k:string,v:T){const d=await this.load();d[k]=v;await this.save(d)}

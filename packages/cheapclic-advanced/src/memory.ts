@@ -7,7 +7,7 @@ export class AgentMemory {
     this.facts.set(key, { key, value, tags, updatedAt: new Date().toISOString() });
   }
   recall(query: string): MemoryFact[] {
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase(); if(!q) return [];
     return [...this.facts.values()].filter(f =>
       f.key.toLowerCase().includes(q) || f.value.toLowerCase().includes(q) ||
       f.tags.some(t => t.toLowerCase().includes(q)));

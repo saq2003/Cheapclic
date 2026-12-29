@@ -30,6 +30,10 @@ export function transition(b: Business, to: BusinessStage): Business {
   b.stage = to; return b;
 }
 export function addProduct(b: Business, p: Product): Product {
+  if(!p.id||!p.name)throw new Error("product id and name required");
+  if(b.products.some(x=>x.id===p.id))throw new Error(`duplicate product ${p.id}`);
+  if(!Number.isFinite(p.priceUsd)||!Number.isFinite(p.costUsd)||p.costUsd<0)throw new Error("invalid price/cost");
+  if(!Number.isInteger(p.stock)||p.stock<0)throw new Error("stock must be a non-negative integer");
   if (p.priceUsd <= p.costUsd) throw new Error("price must exceed cost (no loss-making listings)");
   b.products.push(p); return p;
 }
@@ -37,7 +41,8 @@ export function placeOrder(b: Business, orderId: string, productId: string, qty:
   if (b.stage !== "selling") throw new Error("business is not selling yet");
   const p = b.products.find(x => x.id === productId);
   if (!p) throw new Error(`unknown product ${productId}`);
-  if (qty <= 0 || qty > p.stock) throw new Error("invalid quantity / out of stock");
+  if(!orderId||b.orders.some(o=>o.id===orderId))throw new Error("duplicate or missing order id");
+  if (!Number.isInteger(qty)||qty <= 0 || qty > p.stock) throw new Error("invalid quantity / out of stock");
   p.stock -= qty;
   const order: Order = { id: orderId, productId, qty, totalUsd: p.priceUsd * qty, status: "pending" };
   b.orders.push(order); return order;
@@ -47,7 +52,7 @@ export function businessReport(b: Business): BusinessReport {
   const paid = b.orders.filter(o => o.status === "paid" || o.status === "fulfilled");
   let revenueUsd = 0, profitUsd = 0, unitsSold = 0;
   for (const o of paid) {
-    const p = b.products.find(x => x.id === o.productId)!;
+    const p = b.products.find(x => x.id === o.productId); if(!p){revenueUsd+=o.totalUsd;unitsSold+=o.qty;continue;}
     revenueUsd += o.totalUsd; profitUsd += (p.priceUsd - p.costUsd) * o.qty; unitsSold += o.qty;
   }
   return { name: b.name, stage: b.stage, orders: paid.length, revenueUsd, profitUsd, unitsSold };

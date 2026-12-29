@@ -13,6 +13,7 @@
 <script>
 const models=[{id:"gemini-2.0-flash",i:.1,o:.4,q:.84},{id:"gpt-4o-mini",i:.15,o:.6,q:.82},{id:"deepseek-chat",i:.27,o:1.1,q:.85},{id:"gpt-4o",i:2.5,o:10,q:.93}];
 function cost(){const q=+document.getElementById('q').value,t=+document.getElementById('tin').value;
+ if(!Number.isFinite(q)||q<0||q>1||!Number.isFinite(t)||t<0){document.getElementById('costOut').textContent='Quality 0-1 aur tokens sahi daalo';return}
  const pool=models.filter(m=>m.q>=q).map(m=>({...m,cost:t/1e6*m.i+20000/1e6*m.o})).sort((a,b)=>a.cost-b.cost);
  document.getElementById('costOut').textContent=pool.length?`Best: ${pool[0].id} — $${pool[0].cost.toFixed(4)} (quality ${pool[0].q})\nBaaki: `+pool.slice(1).map(m=>`${m.id} $${m.cost.toFixed(4)}`).join(", "):"Koi model quality floor par nahi — floor kam karo";}
 const team={name:"CEO Agent",budget:500,children:[{name:"Business Team",budget:200,children:[{name:"Store Agent",budget:80},{name:"Ads Agent",budget:70}]},{name:"Research Team",budget:150,children:[{name:"Income Scout",budget:60}]},{name:"Dev Team",budget:150,children:[{name:"Coder Agent",budget:100}]}]};
@@ -23,8 +24,11 @@ document.getElementById('ideas').innerHTML=ideas.map(i=>({...i,score:i.d*.35+i.m
 const stages=["idea","store_built","products_listed","selling","reporting"];let stage=+(localStorage.getItem("cheapclic:stage")||0);
 function renderBiz(){document.getElementById('biz').innerHTML=stages.map((s,i)=>`<span class="badge" style="${i===stage?'background:#7c5cff;color:#fff':''}">${s}</span>`).join(" → ")+`<p>Demo store: 3 products, orders report module se aata hai.</p>`}
 function advance(){stage=Math.min(stage+1,stages.length-1);localStorage.setItem("cheapclic:stage",stage);renderBiz()} renderBiz();
-function upi(){const id=document.getElementById('upi').value,a=(+document.getElementById('amt').value).toFixed(2);
+function upi(){const id=document.getElementById('upi').value.trim(),amt=+document.getElementById('amt').value;
+ if(!/^[\w.\-]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(id)||!Number.isFinite(amt)||amt<=0){document.getElementById('upiOut').textContent='Sahi UPI id aur amount daalo';return}
+ const a=amt.toFixed(2);
  document.getElementById('upiOut').textContent=`upi://pay?pa=${encodeURIComponent(id)}&pn=Cheapclic&am=${a}&cu=INR`;}
 function remember(){const v=document.getElementById('mem').value;if(!v)return;const a=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]");a.push(v);localStorage.setItem("cheapclic:memory",JSON.stringify(a));renderMem()}
-function renderMem(){document.getElementById('memList').innerHTML=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]").map(x=>`<li>${x}</li>`).join("")} renderMem(); cost();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMem(){document.getElementById('memList').innerHTML=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]").map(x=>`<li>${esc(x)}</li>`).join("")} renderMem(); cost();
 </script></body></html>

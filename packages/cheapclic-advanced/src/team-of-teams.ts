@@ -14,10 +14,11 @@ export interface AgentNode {
   children: AgentNode[];
 }
 export function makeNode(id: string, name: string, role: string, budgetUsd: number): AgentNode {
-  if (budgetUsd < 0) throw new Error("budgetUsd must be >= 0");
+  if (!Number.isFinite(budgetUsd)||budgetUsd < 0) throw new Error("budgetUsd must be finite and >= 0");
   return { id, name, role, budgetUsd, spentUsd: 0, children: [] };
 }
 export function addChild(parent: AgentNode, child: AgentNode): AgentNode {
+  if (child===parent||findNode(child,parent.id)) throw new Error("cycle: child is an ancestor of parent");
   if (findNode(parent, child.id)) throw new Error(`duplicate id: ${child.id}`);
   parent.children.push(child);
   return child;
@@ -44,6 +45,8 @@ export function delegate(
   ceo: AgentNode,
   task: { skill: string; estimatedCostUsd: number },
 ): AgentNode | null {
+  if(!task.skill.trim())throw new Error("skill required");
+  if(!Number.isFinite(task.estimatedCostUsd)||task.estimatedCostUsd<0)throw new Error("estimatedCostUsd must be finite and >= 0");
   const candidates = ceo.children
     .filter(c => c.role.toLowerCase().includes(task.skill.toLowerCase()))
     .map(c => ({ c, r: rollup(c) }))

@@ -32,14 +32,23 @@ export interface ModelChoice {
   savingsVsMostExpensive: number;
   reason: string;
 }
+function assertFiniteNonNegative(name:string,v:number){if(!Number.isFinite(v)||v<0)throw new Error(`${name} must be finite and >= 0`)}
 export function estimateCostUsd(m: ModelOption, t: TaskProfile): number {
+  assertFiniteNonNegative("estimatedInputTokens",t.estimatedInputTokens);
+  assertFiniteNonNegative("estimatedOutputTokens",t.estimatedOutputTokens);
+  assertFiniteNonNegative("inputCostPer1M",m.inputCostPer1M);
+  assertFiniteNonNegative("outputCostPer1M",m.outputCostPer1M);
   return (t.estimatedInputTokens / 1e6) * m.inputCostPer1M +
          (t.estimatedOutputTokens / 1e6) * m.outputCostPer1M;
 }
 export function eligibleModels(models: ModelOption[], t: TaskProfile): ModelOption[] {
+  assertFiniteNonNegative("estimatedInputTokens",t.estimatedInputTokens);
+  assertFiniteNonNegative("estimatedOutputTokens",t.estimatedOutputTokens);
+  if(!Number.isFinite(t.minQuality)||t.minQuality<0||t.minQuality>1)throw new Error("minQuality must be 0..1");
+  if(t.maxCostUsd!==undefined)assertFiniteNonNegative("maxCostUsd",t.maxCostUsd);
   const need = t.estimatedInputTokens + t.estimatedOutputTokens;
   return models.filter(m =>
-    m.quality >= t.minQuality &&
+    Number.isFinite(m.quality) && m.quality >= t.minQuality && m.quality <= 1 && Number.isFinite(m.contextTokens) &&
     m.contextTokens >= need &&
     (t.requiredCapabilities ?? []).every(c => (m.capabilities ?? []).includes(c)) &&
     (t.maxCostUsd === undefined || estimateCostUsd(m, t) <= t.maxCostUsd));

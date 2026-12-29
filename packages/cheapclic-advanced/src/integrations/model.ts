@@ -21,7 +21,7 @@ export const PROVIDER_PRESETS: Record<string, {baseUrl:string; envKey:string; mo
 export function providerFromEnv(name: keyof typeof PROVIDER_PRESETS, env: Record<string,string|undefined> = (globalThis as any).process?.env ?? {}): ModelProviderConfig {
   const p = PROVIDER_PRESETS[name];
   const apiKey = env[p.envKey];
-  return { id:name, baseUrl: env[`${name.toUpperCase()}_BASE_URL`] ?? p.baseUrl, apiKey, models:p.models, mock:!apiKey };
+  return { id:name, baseUrl: env[`${name.toUpperCase()}_BASE_URL`] ?? p.baseUrl, apiKey, models:p.models.map(m=>({...m,capabilities:m.capabilities?[...m.capabilities]:undefined})), mock:!apiKey };
 }
 export interface ChatResult { modelId:string; text:string; mock:boolean; usage?:{inputTokens?:number;outputTokens?:number} }
 export class OpenAICompatibleClient {
@@ -29,6 +29,8 @@ export class OpenAICompatibleClient {
   constructor(cfg: ModelProviderConfig, fetchFn: typeof fetch = fetch) { this.cfg=cfg; this.fetchFn=fetchFn; }
   get isMock(){ return this.cfg.mock || !this.cfg.apiKey; }
   async chat(modelId:string, prompt:string, system="You are a helpful agent."): Promise<ChatResult> {
+    if(!modelId?.trim())throw new Error("modelId required");
+    if(!prompt?.trim())throw new Error("prompt required");
     if (this.isMock) return { modelId, mock:true, text:`[MOCK ${this.cfg.id}/${modelId}] ${prompt.slice(0,200)}` };
     const res = await this.fetchFn(`${this.cfg.baseUrl.replace(/\/$/,"")}/chat/completions`, {
       method:"POST",

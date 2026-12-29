@@ -6,7 +6,7 @@
   "name": "@cheapclic/advanced",
   "private": true,
   "scripts": {
-    "test": "node --test test/advanced.test.ts test/integration.test.ts",
+    "test": "node --test test/advanced.test.ts test/integration.test.ts test/audit-regression.test.ts",
     "dashboard": "npx --yes serve ui -l 4173"
   },
   "type": "module",
