@@ -1,1 +1,14 @@
-{"description":"Cheapclic advanced agent features: auto business, team of teams, cost optimizer, income ideas, and extensible hooks","exports":{".":"./src/index.ts"},"name":"@cheapclic/advanced","private":true,"scripts":{"test":"node --test test/advanced.test.ts"},"type":"module","version":"0.1.0"}
+{
+  "description": "Cheapclic advanced agent features: auto business, team of teams, cost optimizer, income ideas, and extensible hooks",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "name": "@cheapclic/advanced",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/advanced.test.ts test/integration.test.ts",
+    "dashboard": "npx --yes serve ui -l 4173"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}

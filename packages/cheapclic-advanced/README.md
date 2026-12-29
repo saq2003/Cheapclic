@@ -33,7 +33,23 @@ node --test test/advanced.test.ts
 Covers cost selection, quality floor, team roll-up/delegation, idea ranking,
 business workflow/report, guard policy, and debate judging.
 
+## Integration (v0.2)
+- **Dashboard UI** (`ui/index.html`) — standalone, openable in any browser:
+  cost-optimizer calculator, team tree, income ranking, business pipeline,
+  UPI link generator, localStorage memory. Serve: `npm run dashboard`.
+- **Model** (`src/integrations/model.ts`) — OpenAI-compatible client,
+  OpenAI/Gemini/DeepSeek presets, env keys, mock mode without key,
+  wired to cost-optimizer (`chatCheapest`) + debate caller.
+- **Store** (`src/integrations/store.ts`) — static storefront generator
+  (real HTML files, UPI buy buttons) + generic REST commerce adapter.
+- **Payment** (`src/integrations/payment.ts`) — UPI deep-link/QR payload,
+  Razorpay order + Stripe checkout adapters, webhook HMAC verification.
+- **Persistence** (`src/integrations/persistence.ts`) — JSON file,
+  localStorage, and in-memory KV stores.
+- Config: copy `.env.example` to `.env`, fill your own keys. Never commit keys.
+
 ## Honest status
-Domain logic + tests are working. UI wiring, persistence, real store/model/
-browser drivers, and payments are **not** in this package yet — they plug in
-through the adapter interfaces above and need host-app integration.
+Logic + integration code + dashboard + tests (12/12) working in mock/demo
+mode. Going **live** needs the owner's own API keys/accounts: model provider
+key, Razorpay/Stripe account, commerce endpoint, and hosting for the
+storefront/dashboard. No real charges happen without those keys.

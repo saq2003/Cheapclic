@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheapclic Advanced Dashboard</title>
+<style>body{font-family:system-ui;background:#0b0b0f;color:#f5efe0;margin:0}header{padding:28px 32px;background:linear-gradient(90deg,#2b1055,#7597de)}h1{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:20px}.card{background:#17171f;border:1px solid #2a2a35;border-radius:16px;padding:20px}input,select,button{padding:9px;border-radius:8px;border:1px solid #444;background:#111;color:#fff}button{background:#7c5cff;border:0;cursor:pointer}.badge{background:#243;color:#9f9;padding:2px 8px;border-radius:99px;font-size:12px}li{margin:6px 0}pre{white-space:pre-wrap}</style></head>
+<body><header><h1>⚡ Cheapclic Advanced</h1><p>Auto Business · Team of Teams · Cost Optimizer · Income Ideas + sab features <span class="badge">demo data — API key lagate hi live</span></p></header>
+<div class="grid">
+<section class="card"><h2>7. Cost Optimizer</h2><label>Quality floor <input id="q" type="number" step="0.01" value="0.85"></label> <label>Input tokens <input id="tin" type="number" value="100000"></label> <button onclick="cost()">Cheapest model dhundo</button><pre id="costOut"></pre></section>
+<section class="card"><h2>6. Team of Teams</h2><div id="team"></div></section>
+<section class="card"><h2>9. Income Ideas ranking</h2><ol id="ideas"></ol></section>
+<section class="card"><h2>3. Auto Business pipeline</h2><div id="biz"></div><button onclick="advance()">Next stage ▶</button></section>
+<section class="card"><h2>Payment — UPI</h2><input id="upi" placeholder="yourname@okbank" value="demo@okbank"> <input id="amt" type="number" value="499"> <button onclick="upi()">UPI link banao</button><pre id="upiOut"></pre></section>
+<section class="card"><h2>Memory / baaki features</h2><input id="mem" placeholder="Yaad rakhne wali baat"> <button onclick="remember()">Save (localStorage)</button><ul id="memList"></ul><p>Self-improving, multi-model debate, security guard, computer/voice hooks — code modules mein live hain (src/).</p></section>
+</div>
+<script>
+const models=[{id:"gemini-2.0-flash",i:.1,o:.4,q:.84},{id:"gpt-4o-mini",i:.15,o:.6,q:.82},{id:"deepseek-chat",i:.27,o:1.1,q:.85},{id:"gpt-4o",i:2.5,o:10,q:.93}];
+function cost(){const q=+document.getElementById('q').value,t=+document.getElementById('tin').value;
+ const pool=models.filter(m=>m.q>=q).map(m=>({...m,cost:t/1e6*m.i+20000/1e6*m.o})).sort((a,b)=>a.cost-b.cost);
+ document.getElementById('costOut').textContent=pool.length?`Best: ${pool[0].id} — $${pool[0].cost.toFixed(4)} (quality ${pool[0].q})\nBaaki: `+pool.slice(1).map(m=>`${m.id} $${m.cost.toFixed(4)}`).join(", "):"Koi model quality floor par nahi — floor kam karo";}
+const team={name:"CEO Agent",budget:500,children:[{name:"Business Team",budget:200,children:[{name:"Store Agent",budget:80},{name:"Ads Agent",budget:70}]},{name:"Research Team",budget:150,children:[{name:"Income Scout",budget:60}]},{name:"Dev Team",budget:150,children:[{name:"Coder Agent",budget:100}]}]};
+function renderTeam(n,d=0){return `<div style="margin-left:${d*18}px">• <b>${n.name}</b> — budget $${n.budget}</div>`+(n.children||[]).map(c=>renderTeam(c,d+1)).join("")}
+document.getElementById('team').innerHTML=renderTeam(team);
+const ideas=[{t:"Lab report templates service",d:.8,c:.3,m:.85,s:.7},{t:"Hindi AI shorts channel",d:.9,c:.8,m:.5,s:.6},{t:"Local shop WhatsApp catalog",d:.75,c:.4,m:.7,s:.9}];
+document.getElementById('ideas').innerHTML=ideas.map(i=>({...i,score:i.d*.35+i.m*.3+i.s*.2+(1-i.c)*.15})).sort((a,b)=>b.score-a.score).map(i=>`<li><b>${i.t}</b> — score ${i.score.toFixed(2)}</li>`).join("");
+const stages=["idea","store_built","products_listed","selling","reporting"];let stage=+(localStorage.getItem("cheapclic:stage")||0);
+function renderBiz(){document.getElementById('biz').innerHTML=stages.map((s,i)=>`<span class="badge" style="${i===stage?'background:#7c5cff;color:#fff':''}">${s}</span>`).join(" → ")+`<p>Demo store: 3 products, orders report module se aata hai.</p>`}
+function advance(){stage=Math.min(stage+1,stages.length-1);localStorage.setItem("cheapclic:stage",stage);renderBiz()} renderBiz();
+function upi(){const id=document.getElementById('upi').value,a=(+document.getElementById('amt').value).toFixed(2);
+ document.getElementById('upiOut').textContent=`upi://pay?pa=${encodeURIComponent(id)}&pn=Cheapclic&am=${a}&cu=INR`;}
+function remember(){const v=document.getElementById('mem').value;if(!v)return;const a=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]");a.push(v);localStorage.setItem("cheapclic:memory",JSON.stringify(a));renderMem()}
+function renderMem(){document.getElementById('memList').innerHTML=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]").map(x=>`<li>${x}</li>`).join("")} renderMem(); cost();
+</script></body></html>
