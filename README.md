@@ -1,9 +1,11 @@
+<img src="banner.webp" alt="Cheapclic banner" width="100%" />
+
 <p align="center"><img src="logo.webp" alt="Cheapclic logo" width="240" /></p>
 
 # Cheapclic
 
 <p align="center">
-  <img src="doc/assets/banner.jpg" alt="Paperclip is the app people use to manage AI agents for work." width="720" />
+  <img src="doc/assets/banner.jpg" alt="Cheapclic is the app people use to manage AI agents for work." width="720" />
 </p>
 
 <p align="center">
@@ -33,18 +35,18 @@
 </div>
 
 <p align="center">
-  <a href="https://paperclip.ing/waitlist/"><strong>Sign up for the Paperclip Cloud waitlist →</strong></a>
+  <a href="https://paperclip.ing/waitlist/"><strong>Sign up for the Cheapclic Cloud waitlist →</strong></a>
 </p>
 
 <br/>
 
-# Paperclip is the app people use to manage AI agents for work.
+# Cheapclic is the app people use to manage AI agents for work.
 
 Open-source orchestration for teams of AI agents.
 
-**If OpenClaw is an _employee_, Paperclip is the _company_.**
+**If OpenClaw is an _employee_, Cheapclic is the _company_.**
 
-Paperclip is a Node.js server and React UI that orchestrates a team of AI agents to run a business. Bring your own agents, assign goals, and track work and costs from one dashboard. Choose models and harnesses per agent while keeping your team's tasks, skills, permissions, and history in one place.
+Cheapclic is a Node.js server and React UI that orchestrates a team of AI agents to run a business. Bring your own agents, assign goals, and track work and costs from one dashboard. Choose models and harnesses per agent while keeping your team's tasks, skills, permissions, and history in one place.
 
 It looks like a task manager. Under the hood: org charts, budgets, governance, goal alignment, and agent coordination.
 
