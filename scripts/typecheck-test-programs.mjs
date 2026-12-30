@@ -86,6 +86,7 @@ export const LOCKED_PROVIDERS = ["packages/plugins/sandbox-providers/daytona"];
 
 export const PROGRAMS = [
   "evals/coordinator/tsconfig.json",
+  "packages/cheapclic-advanced/tsconfig.test.json",
   "packages/db/tsconfig.test.json",
   "packages/kv-demo-mcp-server/tsconfig.test.json",
   "packages/paperclip-runner/tsconfig.browser.test.json",

@@ -1,25 +1,24 @@
-<img src="banner.webp" alt="Cheapclic banner" width="100%" />
+<p align="center">
+  <img src="banner.webp" alt="Cheapclic banner" width="100%" />
+</p>
 
-# Cheapclic
+<h1 align="center">Cheapclic</h1>
+
+<p align="center">
+  <img src="logo.webp" alt="Cheapclic logo" width="72" />
+</p>
 
 <p align="center">
   <a href="#quickstart"><strong>Quickstart</strong></a> &middot;
-  <a href="https://docs.paperclip.ing"><strong>Docs</strong></a> &middot;
-  <a href="https://github.com/paperclipai/paperclip"><strong>GitHub</strong></a> &middot;
-  <a href="https://discord.gg/paperclipai"><strong>Discord</strong></a> &middot;
-  <a href="https://x.com/papercliping"><strong>Twitter</strong></a> &middot;
-  <a href="https://paperclip.ing"><strong>Website</strong></a>
+  <a href="#cheapclic-advanced"><strong>Cheapclic Advanced</strong></a> &middot;
+  <a href="https://github.com/saq2003/Cheapclic"><strong>GitHub</strong></a> &middot;
+  <a href="https://github.com/paperclipai/paperclip"><strong>Upstream Paperclip</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/paperclipai/paperclip/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
-  <a href="https://github.com/paperclipai/paperclip/stargazers"><img src="https://img.shields.io/github/stars/paperclipai/paperclip?style=flat" alt="Stars" /></a>
-  <a href="https://discord.gg/paperclipai"><img src="https://img.shields.io/badge/discord-join-7289da" alt="Discord" /></a>
-  <a href="https://superagent.sh"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.superagent.sh/api/badge/paperclipai/paperclip/shield.svg?theme=dark&accent=teal&variant=scanned" /><img src="https://www.superagent.sh/api/badge/paperclipai/paperclip/shield.svg?theme=light&accent=teal&variant=scanned" alt="Security posture verified by Superagent" /></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://www.star-history.com/paperclipai/paperclip"><img src="https://api.star-history.com/badge?repo=paperclipai/paperclip" alt="Star History Rank" /></a>
+  <a href="https://github.com/saq2003/Cheapclic/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+  <a href="https://github.com/saq2003/Cheapclic/stargazers"><img src="https://img.shields.io/github/stars/saq2003/Cheapclic?style=flat" alt="Stars" /></a>
+  <a href="https://github.com/paperclipai/paperclip"><img src="https://img.shields.io/badge/fork%20of-paperclipai%2Fpaperclip-4f46e5" alt="Fork of paperclipai/paperclip" /></a>
 </p>
 
 <br/>
@@ -29,20 +28,45 @@
 </div>
 
 <p align="center">
-  <a href="https://paperclip.ing/waitlist/"><strong>Sign up for the Cheapclic Cloud waitlist →</strong></a>
+  <a href="https://github.com/saq2003/Cheapclic"><strong>Star Cheapclic on GitHub →</strong></a>
 </p>
 
 <br/>
 
-# Cheapclic is the app people use to manage AI agents for work.
+## Manage AI agents for work — with cost optimization and business automation.
 
-Open-source orchestration for teams of AI agents.
+Open-source orchestration for teams of AI agents (forked from [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip)).
 
 **If OpenClaw is an _employee_, Cheapclic is the _company_.**
 
 Cheapclic is a Node.js server and React UI that orchestrates a team of AI agents to run a business. Bring your own agents, assign goals, and track work and costs from one dashboard. Choose models and harnesses per agent while keeping your team's tasks, skills, permissions, and history in one place.
 
 It looks like a task manager. Under the hood: org charts, budgets, governance, goal alignment, and agent coordination.
+
+## Cheapclic Advanced
+
+In addition to upstream Paperclip's core control plane, Cheapclic adds [`packages/cheapclic-advanced`](packages/cheapclic-advanced/README.md) (`@cheapclic/advanced`) and the `/cheapclic-advanced` dashboard page:
+
+- **Cost Optimizer AI** (`src/cost-optimizer.ts`) — micro-dollar cost comparison, `maxOutputTokens` checks, cached-token actual cost accounting, quality-floor enforcement, and Pareto `escalationLadder()`.
+- **Team of Teams** (`src/team-of-teams.ts`) — cycle-safe iterative hierarchy, `TeamHierarchy` registry, `recordSpend`/`setBudget`, skill-matched delegation, and O(N) reporting.
+- **Auto Business** (`src/auto-business.ts`) — validated business state machine with exact `pausedFrom` resume, integer-cents profit reporting, full order lifecycle (paid, fulfilled, cancelled, refunded with stock restore), and `deployStore`.
+- **Auto Income Ideas** (`src/income-ideas.ts`) — normalized evidence-first idea scoring, verdict-gated plans, and `handoffToAutoBusiness()`.
+- **Multi-Model Debate** (`src/multi-model-debate.ts`) — deduplicated multi-round critique/revision, per-call timeouts, spend caps, quorum & tie detection, and `AggregateError` diagnostics.
+- **Company Memory** (`src/memory.ts`) — company/agent-scoped `AgentMemory` with bounded LRU eviction, TTL, ranked multi-word recall, and `KvMemoryStore`.
+- **Self-Improving Lessons** (`src/self-improving.ts`) — bounded, sanitized `LessonLog` with `failureRate()` and approval-gated `PatchProposal` lifecycle.
+- **Guarded Drivers** (`src/drivers.ts`) — discriminated-union computer, voice, and video driver interfaces with `SecurityGuard` wrappers and mock drivers.
+- **Security Guard** (`src/security-guard.ts`) — fail-closed policy engine with JS `#` private fields, cumulative spend tracking, anti-TOCTOU snapshots, and single-use approval tokens.
+- **Integrations** (`src/integrations/`) — SSRF-safe OpenAI-compatible client (OpenAI, Gemini, DeepSeek presets), XSS-safe static storefront + REST commerce adapter, UPI/Razorpay/Stripe adapters with fail-closed HMAC webhooks and replay guard, and confined atomic KV persistence (`@cheapclic/advanced/node`).
+
+```sh
+# Run all @cheapclic/advanced unit, integration, and security regression tests (Node >=24.11)
+pnpm cheapclic:test
+
+# Launch the standalone zero-dependency demo dashboard at http://127.0.0.1:4173
+pnpm cheapclic:dashboard
+```
+
+Copy `packages/cheapclic-advanced/.env.example` to `.env` for your own API keys (never commit real keys), and run Node scripts with `node --env-file=.env ...`.
 
 **Manage business goals, not pull requests.**
 
@@ -100,9 +124,9 @@ Custom processes, HTTP endpoints, and external adapter packages extend the roste
 Four things have to work for an organization of AI agents to actually produce: the tasks, the org, the training, and the infrastructure. Paperclip is built around exactly those four pillars.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-light.png">
-  <img src="https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-light.png" alt="The four pillars of Paperclip">
+  <source media="(prefers-color-scheme: dark)" srcset="doc/assets/four-pillars-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="doc/assets/four-pillars-light.png">
+  <img src="doc/assets/four-pillars-light.png" alt="The four pillars of Cheapclic">
 </picture>
 
 | Pillar | Built for | What it covers |

@@ -1931,7 +1931,7 @@ export function budgetServiceInTransaction(db: Db, publications: ActivityPublica
         await db
           .update(companies)
           .set({
-            budgetMonthlyCents: amount,
+            budgetMonthlyCents: row.isActive ? amount : 0,
             updatedAt: now,
           })
           .where(eq(companies.id, input.scopeId));
@@ -1941,7 +1941,7 @@ export function budgetServiceInTransaction(db: Db, publications: ActivityPublica
         await db
           .update(agents)
           .set({
-            budgetMonthlyCents: amount,
+            budgetMonthlyCents: row.isActive ? amount : 0,
             updatedAt: now,
           })
           .where(eq(agents.id, input.scopeId));
@@ -1966,7 +1966,7 @@ export function budgetServiceInTransaction(db: Db, publications: ActivityPublica
           if (hardStopReached(row, observed)) {
             await resolveOpenSoftIncidents(row.id, row.companyId);
             await createIncidentIfNeeded(row, "hard", observed);
-            await pauseAndCancelScopeForBudget(row);
+            await pauseAndCancelScopeForBudget(row, row.metric !== "attempted_runs");
           }
         }
       } else {

@@ -197,4 +197,12 @@ describe("company routes", () => {
     // Already-prefixed paths are returned untouched.
     expect(applyCompanyPrefix("/PAP/artifacts", "PAP")).toBe("/PAP/artifacts");
   });
+
+  it("treats /cheapclic-advanced as a board route that needs a company prefix", () => {
+    expect(isBoardPathWithoutPrefix("/cheapclic-advanced")).toBe(true);
+    expect(extractCompanyPrefixFromPath("/cheapclic-advanced")).toBeNull();
+    expect(applyCompanyPrefix("/cheapclic-advanced", "PAP")).toBe("/PAP/cheapclic-advanced");
+    expect(applyCompanyPrefix("/PAP/cheapclic-advanced", "PAP")).toBe("/PAP/cheapclic-advanced");
+    expect(toCompanyRelativePath("/PAP/cheapclic-advanced")).toBe("/cheapclic-advanced");
+  });
 });

@@ -7,16 +7,16 @@ export function prepareNpmReadme(readme, assetRef) {
     throw new Error("an immutable README asset ref is required");
   }
 
-  const assetBaseUrl =
-    `https://raw.githubusercontent.com/paperclipai/paperclip/${assetRef}/doc/assets/`;
+  const repoRawBaseUrl =
+    `https://raw.githubusercontent.com/saq2003/Cheapclic/${assetRef}/`;
 
   return readme.replace(
     /((?:src|srcset)=["'])([^"']*)(["'])/g,
     (_match, prefix, value, suffix) =>
-      `${prefix}${value.replace(
-        /(^|,\s*)doc\/assets\//g,
-        `$1${assetBaseUrl}`,
-      )}${suffix}`,
+      `${prefix}${value
+        .replace(/(^|,\s*)doc\/assets\//g, `$1${repoRawBaseUrl}doc/assets/`)
+        .replace(/(^|,\s*)ui\/public\/brands\//g, `$1${repoRawBaseUrl}ui/public/brands/`)
+        .replace(/(^|,\s*)(banner\.webp|logo\.webp)(?=[\s,]|$)/g, `$1${repoRawBaseUrl}$2`)}${suffix}`,
   );
 }
 

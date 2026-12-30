@@ -1,34 +1,312 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cheapclic Advanced Dashboard</title>
-<style>body{font-family:system-ui;background:#0b0b0f;color:#f5efe0;margin:0}header{padding:28px 32px;background:linear-gradient(90deg,#2b1055,#7597de)}h1{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:20px}.card{background:#17171f;border:1px solid #2a2a35;border-radius:16px;padding:20px}input,select,button{padding:9px;border-radius:8px;border:1px solid #444;background:#111;color:#fff}button{background:#7c5cff;border:0;cursor:pointer}.badge{background:#243;color:#9f9;padding:2px 8px;border-radius:99px;font-size:12px}li{margin:6px 0}pre{white-space:pre-wrap}</style></head>
-<body><header><h1>⚡ Cheapclic Advanced</h1><p>Auto Business · Team of Teams · Cost Optimizer · Income Ideas + sab features <span class="badge">demo data — API key lagate hi live</span></p></header>
-<div class="grid">
-<section class="card"><h2>7. Cost Optimizer</h2><label>Quality floor <input id="q" type="number" step="0.01" value="0.85"></label> <label>Input tokens <input id="tin" type="number" value="100000"></label> <button onclick="cost()">Cheapest model dhundo</button><pre id="costOut"></pre></section>
-<section class="card"><h2>6. Team of Teams</h2><div id="team"></div></section>
-<section class="card"><h2>9. Income Ideas ranking</h2><ol id="ideas"></ol></section>
-<section class="card"><h2>3. Auto Business pipeline</h2><div id="biz"></div><button onclick="advance()">Next stage ▶</button></section>
-<section class="card"><h2>Payment — UPI</h2><input id="upi" placeholder="yourname@okbank" value="demo@okbank"> <input id="amt" type="number" value="499"> <button onclick="upi()">UPI link banao</button><pre id="upiOut"></pre></section>
-<section class="card"><h2>Memory / baaki features</h2><input id="mem" placeholder="Yaad rakhne wali baat"> <button onclick="remember()">Save (localStorage)</button><ul id="memList"></ul><p>Self-improving, multi-model debate, security guard, computer/voice hooks — code modules mein live hain (src/).</p></section>
-</div>
-<script>
-const models=[{id:"gemini-2.0-flash",i:.1,o:.4,q:.84},{id:"gpt-4o-mini",i:.15,o:.6,q:.82},{id:"deepseek-chat",i:.27,o:1.1,q:.85},{id:"gpt-4o",i:2.5,o:10,q:.93}];
-function cost(){const q=+document.getElementById('q').value,t=+document.getElementById('tin').value;
- if(!Number.isFinite(q)||q<0||q>1||!Number.isFinite(t)||t<0){document.getElementById('costOut').textContent='Quality 0-1 aur tokens sahi daalo';return}
- const pool=models.filter(m=>m.q>=q).map(m=>({...m,cost:t/1e6*m.i+20000/1e6*m.o})).sort((a,b)=>a.cost-b.cost);
- document.getElementById('costOut').textContent=pool.length?`Best: ${pool[0].id} — $${pool[0].cost.toFixed(4)} (quality ${pool[0].q})\nBaaki: `+pool.slice(1).map(m=>`${m.id} $${m.cost.toFixed(4)}`).join(", "):"Koi model quality floor par nahi — floor kam karo";}
-const team={name:"CEO Agent",budget:500,children:[{name:"Business Team",budget:200,children:[{name:"Store Agent",budget:80},{name:"Ads Agent",budget:70}]},{name:"Research Team",budget:150,children:[{name:"Income Scout",budget:60}]},{name:"Dev Team",budget:150,children:[{name:"Coder Agent",budget:100}]}]};
-function renderTeam(n,d=0){return `<div style="margin-left:${d*18}px">• <b>${n.name}</b> — budget $${n.budget}</div>`+(n.children||[]).map(c=>renderTeam(c,d+1)).join("")}
-document.getElementById('team').innerHTML=renderTeam(team);
-const ideas=[{t:"Lab report templates service",d:.8,c:.3,m:.85,s:.7},{t:"Hindi AI shorts channel",d:.9,c:.8,m:.5,s:.6},{t:"Local shop WhatsApp catalog",d:.75,c:.4,m:.7,s:.9}];
-document.getElementById('ideas').innerHTML=ideas.map(i=>({...i,score:i.d*.35+i.m*.3+i.s*.2+(1-i.c)*.15})).sort((a,b)=>b.score-a.score).map(i=>`<li><b>${i.t}</b> — score ${i.score.toFixed(2)}</li>`).join("");
-const stages=["idea","store_built","products_listed","selling","reporting"];let stage=+(localStorage.getItem("cheapclic:stage")||0);
-function renderBiz(){document.getElementById('biz').innerHTML=stages.map((s,i)=>`<span class="badge" style="${i===stage?'background:#7c5cff;color:#fff':''}">${s}</span>`).join(" → ")+`<p>Demo store: 3 products, orders report module se aata hai.</p>`}
-function advance(){stage=Math.min(stage+1,stages.length-1);localStorage.setItem("cheapclic:stage",stage);renderBiz()} renderBiz();
-function upi(){const id=document.getElementById('upi').value.trim(),amt=+document.getElementById('amt').value;
- if(!/^[\w.\-]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(id)||!Number.isFinite(amt)||amt<=0){document.getElementById('upiOut').textContent='Sahi UPI id aur amount daalo';return}
- const a=amt.toFixed(2);
- document.getElementById('upiOut').textContent=`upi://pay?pa=${encodeURIComponent(id)}&pn=Cheapclic&am=${a}&cu=INR`;}
-function remember(){const v=document.getElementById('mem').value;if(!v)return;const a=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]");a.push(v);localStorage.setItem("cheapclic:memory",JSON.stringify(a));renderMem()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderMem(){document.getElementById('memList').innerHTML=JSON.parse(localStorage.getItem("cheapclic:memory")||"[]").map(x=>`<li>${esc(x)}</li>`).join("")} renderMem(); cost();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheapclic Advanced Dashboard (Demo)</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0b0f; color: #f5efe0; margin: 0; }
+    header { padding: 24px 32px; background: linear-gradient(90deg, #1e1b4b, #312e81); border-bottom: 1px solid #2e2a5a; }
+    h1 { margin: 0; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .subtitle { margin: 6px 0 0; color: #c7d2fe; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+    .card { background: #14141d; border: 1px solid #2a2a38; border-radius: 10px; padding: 20px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #cbd5e1; }
+    input, button { padding: 8px 10px; border-radius: 6px; border: 1px solid #3f3f52; background: #0d0d14; color: #f8fafc; font-size: 14px; }
+    button { background: #4f46e5; border-color: #6366f1; cursor: pointer; font-weight: 500; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: #1e293b; border-color: #334155; }
+    .badge { display: inline-block; background: #1e293b; color: #cbd5e1; padding: 2px 9px; border-radius: 99px; font-size: 12px; border: 1px solid #334155; }
+    .badge.active { background: #4f46e5; color: #fff; border-color: #6366f1; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .err { color: #fca5a5; font-size: 13px; }
+    li { margin: 6px 0; }
+    pre { white-space: pre-wrap; word-break: break-word; margin: 12px 0 0; font-size: 13px; }
+    a.upi-link { color: #93c5fd; word-break: break-all; }
+    .mem-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mem-list { list-style: none; padding: 0; margin: 12px 0 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cheapclic Advanced</h1>
+    <p class="subtitle">
+      Auto Business &middot; Team of Teams &middot; Cost Optimizer &middot; Income Ideas
+      <span class="badge">Static demo — local browser state</span>
+    </p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Cost Optimizer</h2>
+      <div class="row">
+        <label>Quality floor (0–1)
+          <input id="q" type="number" step="0.01" min="0" max="1" value="0.85" />
+        </label>
+        <label>Input tokens
+          <input id="tin" type="number" min="0" step="1000" value="100000" />
+        </label>
+        <label>Output tokens
+          <input id="tout" type="number" min="0" step="1000" value="20000" />
+        </label>
+        <button id="costBtn" type="button">Find cheapest</button>
+      </div>
+      <pre id="costOut" class="mono"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Team of Teams</h2>
+      <div id="team"></div>
+    </section>
+
+    <section class="card">
+      <h2>Income Ideas Ranking</h2>
+      <ol id="ideas"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Auto Business Pipeline</h2>
+      <div id="biz"></div>
+      <div class="row" style="margin-top: 12px;">
+        <button id="nextStageBtn" type="button">Next stage</button>
+        <button id="resetStageBtn" type="button" class="secondary">Reset</button>
+      </div>
+      <p id="bizError" class="err" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <h2>Payment — UPI Link</h2>
+      <div class="row">
+        <label>UPI ID
+          <input id="upi" type="text" placeholder="yourname@okbank" value="demo@okbank" />
+        </label>
+        <label>Amount (INR)
+          <input id="amt" type="number" min="0.01" step="0.01" value="499" />
+        </label>
+        <button id="upiBtn" type="button">Build UPI link</button>
+      </div>
+      <div id="upiOut" class="mono" style="margin-top: 12px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Agent Memory (Demo)</h2>
+      <form id="memForm" class="row">
+        <label style="flex: 1; min-width: 180px;">Note to remember
+          <input id="mem" type="text" placeholder="Enter a fact or note" />
+        </label>
+        <button type="submit">Save</button>
+      </form>
+      <p id="memError" class="err" role="alert"></p>
+      <ul id="memList" class="mem-list"></ul>
+      <p class="muted" style="margin-top: 12px;">
+        Standalone preview. Self-improving lessons, multi-model debate, security guard,
+        and guarded browser/voice/video drivers live in <code>src/</code>.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+    }
+
+    function parseStrictNumber(raw) {
+      if (typeof raw !== "string" || raw.trim() === "") return Number.NaN;
+      return Number(raw);
+    }
+
+    function safeReadStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function safeWriteStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    const models = [
+      { id: "gemini-2.0-flash", i: 0.1, o: 0.4, q: 0.84 },
+      { id: "gpt-4o-mini", i: 0.15, o: 0.6, q: 0.82 },
+      { id: "deepseek-chat", i: 0.27, o: 1.1, q: 0.85 },
+      { id: "gpt-4o", i: 2.5, o: 10, q: 0.93 },
+    ];
+
+    function renderCost() {
+      const q = parseStrictNumber(document.getElementById("q").value);
+      const tin = parseStrictNumber(document.getElementById("tin").value);
+      const tout = parseStrictNumber(document.getElementById("tout").value);
+      const out = document.getElementById("costOut");
+      if (
+        !Number.isFinite(q) || q < 0 || q > 1 ||
+        !Number.isFinite(tin) || tin < 0 ||
+        !Number.isFinite(tout) || tout < 0
+      ) {
+        out.textContent = "Enter a valid quality floor (0-1) and non-negative token counts.";
+        return;
+      }
+      const pool = models
+        .filter((m) => m.q >= q)
+        .map((m) => ({ ...m, cost: (tin / 1e6) * m.i + (tout / 1e6) * m.o }))
+        .sort((a, b) => a.cost - b.cost || b.q - a.q);
+      out.textContent = pool.length
+        ? `Best: ${pool[0].id} — $${pool[0].cost.toFixed(4)} (quality ${pool[0].q})` +
+          (pool.length > 1
+            ? `\nOthers: ${pool.slice(1).map((m) => `${m.id} $${m.cost.toFixed(4)}`).join(", ")}`
+            : "")
+        : "No model meets that quality floor. Lower the floor or expand the model list.";
+    }
+
+    const team = {
+      name: "CEO Agent",
+      budget: 500,
+      children: [
+        { name: "Business Team", budget: 200, children: [{ name: "Store Agent", budget: 80 }, { name: "Ads Agent", budget: 70 }] },
+        { name: "Research Team", budget: 150, children: [{ name: "Income Scout", budget: 60 }] },
+        { name: "Dev Team", budget: 150, children: [{ name: "Coder Agent", budget: 100 }] },
+      ],
+    };
+
+    function renderTeam(node, depth = 0) {
+      const budget = Number.isFinite(node.budget) ? node.budget : 0;
+      return (
+        `<div style="margin-left:${depth * 18}px;padding:2px 0;">&bull; <strong>${esc(node.name)}</strong> ` +
+        `<span class="muted mono">— $${esc(budget.toFixed(2))}</span></div>` +
+        (node.children || []).map((c) => renderTeam(c, depth + 1)).join("")
+      );
+    }
+    document.getElementById("team").innerHTML = renderTeam(team);
+
+    const ideas = [
+      { t: "Lab report templates service", d: 0.8, c: 0.3, m: 0.85, s: 0.7 },
+      { t: "Hindi AI shorts channel", d: 0.9, c: 0.8, m: 0.5, s: 0.6 },
+      { t: "Local shop WhatsApp catalog", d: 0.75, c: 0.4, m: 0.7, s: 0.9 },
+    ];
+    document.getElementById("ideas").innerHTML = ideas
+      .map((i) => ({ ...i, score: i.d * 0.35 + i.m * 0.3 + i.s * 0.2 + (1 - i.c) * 0.15 }))
+      .sort((a, b) => b.score - a.score)
+      .map((i) => `<li><strong>${esc(i.t)}</strong> <span class="muted mono">— score ${esc(i.score.toFixed(2))}</span></li>`)
+      .join("");
+
+    const stages = ["idea", "store_built", "products_listed", "selling", "reporting"];
+    const STAGE_KEY = "cheapclic:stage";
+    function readInitialStage() {
+      const raw = safeReadStorage(STAGE_KEY);
+      if (raw === null || raw.trim() === "") return 0;
+      const parsed = Number(raw);
+      return Number.isInteger(parsed) && parsed >= 0 && parsed < stages.length ? parsed : 0;
+    }
+    let stage = readInitialStage();
+
+    function renderBiz() {
+      document.getElementById("biz").innerHTML =
+        stages
+          .map((s, i) => `<span class="badge ${i === stage ? "active" : ""}"${i === stage ? ' aria-current="step"' : ""}>${esc(s)}</span>`)
+          .join(" &rarr; ") +
+        `<p class="muted" style="margin-top:10px;">Demo pipeline state saved in localStorage.</p>`;
+      document.getElementById("nextStageBtn").disabled = stage >= stages.length - 1;
+    }
+
+    function advanceStage() {
+      stage = Math.min(stage + 1, stages.length - 1);
+      const ok = safeWriteStorage(STAGE_KEY, String(stage));
+      document.getElementById("bizError").textContent = ok ? "" : "Could not persist stage to localStorage.";
+      renderBiz();
+    }
+
+    function resetStage() {
+      stage = 0;
+      const ok = safeWriteStorage(STAGE_KEY, "0");
+      document.getElementById("bizError").textContent = ok ? "" : "Could not persist stage to localStorage.";
+      renderBiz();
+    }
+
+    function renderUpi() {
+      const id = document.getElementById("upi").value.trim();
+      const amt = parseStrictNumber(document.getElementById("amt").value);
+      const out = document.getElementById("upiOut");
+      out.textContent = "";
+      if (!/^[\w.\-]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(id) || !Number.isFinite(amt) || Math.round(amt * 100) <= 0) {
+        out.textContent = "Enter a valid UPI ID and an amount of at least 0.01 INR.";
+        return;
+      }
+      const uri = `upi://pay?pa=${encodeURIComponent(id)}&pn=Cheapclic&am=${amt.toFixed(2)}&cu=INR`;
+      const link = document.createElement("a");
+      link.className = "upi-link";
+      link.href = uri;
+      link.textContent = uri;
+      out.appendChild(link);
+    }
+
+    const MEM_KEY = "cheapclic:memory";
+    function readMemory() {
+      const raw = safeReadStorage(MEM_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderMem() {
+      const list = document.getElementById("memList");
+      const items = readMemory();
+      list.textContent = "";
+      items.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "mem-item";
+        const span = document.createElement("span");
+        span.textContent = item;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "secondary";
+        del.textContent = "Delete";
+        del.addEventListener("click", () => {
+          const next = readMemory().filter((_, i) => i !== index);
+          const ok = safeWriteStorage(MEM_KEY, JSON.stringify(next));
+          document.getElementById("memError").textContent = ok ? "" : "Could not update localStorage.";
+          renderMem();
+        });
+        li.appendChild(span);
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("costBtn").addEventListener("click", renderCost);
+    document.getElementById("nextStageBtn").addEventListener("click", advanceStage);
+    document.getElementById("resetStageBtn").addEventListener("click", resetStage);
+    document.getElementById("upiBtn").addEventListener("click", renderUpi);
+    document.getElementById("memForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("mem");
+      const value = input.value.trim();
+      if (!value) return;
+      const next = [...readMemory(), value];
+      const ok = safeWriteStorage(MEM_KEY, JSON.stringify(next));
+      document.getElementById("memError").textContent = ok ? "" : "Could not persist note to localStorage.";
+      if (ok) input.value = "";
+      renderMem();
+    });
+
+    renderBiz();
+    renderMem();
+    renderCost();
+    renderUpi();
+  </script>
+</body>
+</html>

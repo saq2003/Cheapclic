@@ -32,7 +32,7 @@ export function scanAgentLifecycleBoundaries(root = resolve(fileURLToPath(new UR
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       if (["node_modules", "dist", "__tests__"].includes(entry.name)) continue;
       const path = resolve(directory, entry.name);
-      const label = relative(root, path);
+      const label = relative(root, path).replaceAll("\\", "/");
       if (label.includes("modules/agent-lifecycle/")) continue;
       if (entry.isDirectory()) walk(path);
       else if (/\.tsx?$/.test(entry.name) && !/\.(test|spec)\./.test(entry.name)) {
