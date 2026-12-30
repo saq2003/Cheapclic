@@ -72,6 +72,7 @@ const ResponsibleUserDenialUxLab = import.meta.env.DEV
   : null;
 const Agents = lazy(() => import("./pages/Agents").then((module) => ({ default: module.Agents })));
 const Dashboard = lazy(() => import("./pages/Dashboard").then((module) => ({ default: module.Dashboard })));
+const CheapclicAdvanced = lazy(() => import("./pages/CheapclicAdvanced").then((module) => ({ default: module.CheapclicAdvanced })));
 const Responsibilities = lazy(() => import("./pages/Responsibilities").then((module) => ({ default: module.Responsibilities })));
 const ResponsibilityDetail = lazy(() => import("./pages/ResponsibilityDetail").then((module) => ({ default: module.ResponsibilityDetail })));
 const DashboardLive = lazy(() => import("./pages/DashboardLive").then((module) => ({ default: module.DashboardLive })));
@@ -149,6 +150,7 @@ function boardRoutes(combinedInboxTasksEnabled: boolean) {
     <>
       <Route index element={<CompanyHomeRedirect />} />
       <Route path="dashboard" element={<Dashboard />} />
+      <Route path="cheapclic-advanced" element={<CheapclicAdvanced />} />
       {/* Areas of responsibility (experimental): home when the flag is on. */}
       <Route element={<ResponsibilitiesGate />}>
         <Route path="responsibilities" element={<Responsibilities />} />

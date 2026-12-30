@@ -23,6 +23,7 @@ import {
   Users,
   Compass,
   Database,
+  Zap,
 } from "lucide-react";
 import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -221,6 +222,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             </>
           ) : null}
           <SidebarNavItem to="/routines" label="Routines" icon={Repeat} />
+          <SidebarNavItem to="/cheapclic-advanced" label="Cheapclic Advanced" icon={Zap} />
           <SidebarNavItem to="/artifacts" label="Library" icon={Package} />
           <SidebarNavItem to="/records" label="Databases" icon={Database} />
           {showGoalsLink ? (
